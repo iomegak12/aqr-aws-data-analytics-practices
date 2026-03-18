@@ -1,0 +1,151 @@
+
+{
+    "date": "2024-01-15",
+    "country": "US",
+    "indicator": "CPI_YOY",
+    "value": 3.4,
+    "previous_value": 3.1,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-15",
+    "country": "US",
+    "indicator": "UNEMPLOYMENT_RATE",
+    "value": 3.7,
+    "previous_value": 3.8,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-15",
+    "country": "US",
+    "indicator": "10Y_TREASURY_YIELD",
+    "value": 4.15,
+    "previous_value": 4.02,
+    "unit": "percent",
+    "impact": "medium",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-15",
+    "country": "EU",
+    "indicator": "CPI_YOY",
+    "value": 2.9,
+    "previous_value": 2.4,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-15",
+    "country": "EU",
+    "indicator": "GDP_GROWTH_QOQ",
+    "value": 0.1,
+    "previous_value": 0.3,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-16",
+    "country": "US",
+    "indicator": "CPI_YOY",
+    "value": 3.4,
+    "previous_value": 3.1,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-16",
+    "country": "US",
+    "indicator": "UNEMPLOYMENT_RATE",
+    "value": 3.7,
+    "previous_value": 3.8,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-16",
+    "country": "US",
+    "indicator": "10Y_TREASURY_YIELD",
+    "value": 4.18,
+    "previous_value": 4.15,
+    "unit": "percent",
+    "impact": "medium",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-16",
+    "country": "EU",
+    "indicator": "CPI_YOY",
+    "value": 2.9,
+    "previous_value": 2.4,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-16",
+    "country": "EU",
+    "indicator": "GDP_GROWTH_QOQ",
+    "value": 0.1,
+    "previous_value": 0.3,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-17",
+    "country": "US",
+    "indicator": "CPI_YOY",
+    "value": 3.5,
+    "previous_value": 3.4,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-17",
+    "country": "US",
+    "indicator": "UNEMPLOYMENT_RATE",
+    "value": 3.6,
+    "previous_value": 3.7,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-17",
+    "country": "US",
+    "indicator": "10Y_TREASURY_YIELD",
+    "value": 4.22,
+    "previous_value": 4.18,
+    "unit": "percent",
+    "impact": "medium",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-17",
+    "country": "EU",
+    "indicator": "CPI_YOY",
+    "value": 3.0,
+    "previous_value": 2.9,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+},
+{
+    "date": "2024-01-17",
+    "country": "EU",
+    "indicator": "GDP_GROWTH_QOQ",
+    "value": 0.2,
+    "previous_value": 0.1,
+    "unit": "percent",
+    "impact": "high",
+    "source": "MacroStream"
+}

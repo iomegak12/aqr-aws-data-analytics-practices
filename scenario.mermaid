@@ -1,0 +1,55 @@
+flowchart TD
+    subgraph RAW["☁️ S3 Raw Zone"]
+        CSV["📄 sentiment_scores.csv\nVendor A — NewsAlpha"]
+        JSON["📋 economic_indicators.json\nVendor B — MacroStream"]
+    end
+
+    subgraph CATALOG1["🗂️ Glue Data Catalog — Raw"]
+        RAW_T1["Table: raw_sentiment"]
+        RAW_T2["Table: raw_economic_indicators"]
+    end
+
+    subgraph ETL["⚙️ Glue Studio ETL Job"]
+        E1["Normalize sentiment scores"]
+        E2["Flatten JSON economic indicators"]
+        E3["Add signal_strength label"]
+        E4["Join on date + instrument_id"]
+        E5["Output enriched Parquet"]
+        E1 --> E2 --> E3 --> E4 --> E5
+    end
+
+    subgraph CURATED["☁️ S3 Curated Zone"]
+        PARQUET["📦 alt_data_enriched/\nParquet + Snappy"]
+    end
+
+    subgraph CATALOG2["🗂️ Glue Data Catalog — Curated"]
+        CUR_T["Table: curated_alt_data_enriched"]
+    end
+
+    subgraph CONSUME["📊 Consumption Layer"]
+        ATHENA["🔍 Amazon Athena\nAd-hoc SQL Exploration"]
+        REDSHIFT["🏛️ Amazon Redshift Serverless\nAnalytical Queries"]
+    end
+
+    CSV --> CRAWLER1["🕷️ Glue Crawler\nRaw Data Discovery"]
+    JSON --> CRAWLER1
+    CRAWLER1 --> RAW_T1
+    CRAWLER1 --> RAW_T2
+
+    RAW_T1 --> ETL
+    RAW_T2 --> ETL
+
+    E5 --> PARQUET
+
+    PARQUET --> CRAWLER2["🕷️ Glue Crawler\nCurated Data Discovery"]
+    CRAWLER2 --> CUR_T
+
+    CUR_T --> ATHENA
+    PARQUET --> REDSHIFT
+
+    style RAW fill:#1a3a5c,color:#fff,stroke:#4a9ede
+    style CATALOG1 fill:#1a4a2e,color:#fff,stroke:#4ade80
+    style ETL fill:#3a2a1a,color:#fff,stroke:#f97316
+    style CURATED fill:#1a3a5c,color:#fff,stroke:#4a9ede
+    style CATALOG2 fill:#1a4a2e,color:#fff,stroke:#4ade80
+    style CONSUME fill:#2a1a4a,color:#fff,stroke:#a855f7

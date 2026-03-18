@@ -1,0 +1,25 @@
+date,instrument_id,instrument_name,asset_class,sentiment_score,article_count,source
+2024-01-15,AAPL,Apple Inc,Equity,0.72,134,NewsAlpha
+2024-01-15,MSFT,Microsoft Corp,Equity,0.65,98,NewsAlpha
+2024-01-15,JPM,JPMorgan Chase,Equity,0.41,76,NewsAlpha
+2024-01-15,GS,Goldman Sachs,Equity,0.38,54,NewsAlpha
+2024-01-15,GLD,SPDR Gold ETF,Commodity,0.55,23,NewsAlpha
+2024-01-15,USO,US Oil Fund,Commodity,-0.12,45,NewsAlpha
+2024-01-15,TLT,iShares 20Y Treasury,Fixed Income,0.29,31,NewsAlpha
+2024-01-15,HYG,iShares High Yield,Fixed Income,-0.08,19,NewsAlpha
+2024-01-16,AAPL,Apple Inc,Equity,0.68,120,NewsAlpha
+2024-01-16,MSFT,Microsoft Corp,Equity,0.71,110,NewsAlpha
+2024-01-16,JPM,JPMorgan Chase,Equity,0.44,80,NewsAlpha
+2024-01-16,GS,Goldman Sachs,Equity,0.36,60,NewsAlpha
+2024-01-16,GLD,SPDR Gold ETF,Commodity,0.60,28,NewsAlpha
+2024-01-16,USO,US Oil Fund,Commodity,-0.18,50,NewsAlpha
+2024-01-16,TLT,iShares 20Y Treasury,Fixed Income,0.31,34,NewsAlpha
+2024-01-16,HYG,iShares High Yield,Fixed Income,-0.05,22,NewsAlpha
+2024-01-17,AAPL,Apple Inc,Equity,0.75,145,NewsAlpha
+2024-01-17,MSFT,Microsoft Corp,Equity,0.69,105,NewsAlpha
+2024-01-17,JPM,JPMorgan Chase,Equity,0.50,88,NewsAlpha
+2024-01-17,GS,Goldman Sachs,Equity,0.42,65,NewsAlpha
+2024-01-17,GLD,SPDR Gold ETF,Commodity,0.48,20,NewsAlpha
+2024-01-17,USO,US Oil Fund,Commodity,-0.22,55,NewsAlpha
+2024-01-17,TLT,iShares 20Y Treasury,Fixed Income,0.27,29,NewsAlpha
+2024-01-17,HYG,iShares High Yield,Fixed Income,-0.11,18,NewsAlpha

@@ -1,0 +1,131 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  AQR Capital Alternative Data Ingestion Lab
+  Provisions S3 buckets, IAM roles, Glue database, and Redshift Serverless namespace/workgroup.
+
+Parameters:
+  RedshiftAdminPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    Description: Admin password for Redshift (min 8 chars, must include uppercase, lowercase, number)
+
+Resources:
+
+  # ─── S3 Buckets ───────────────────────────────────────────────
+  RawDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "aqr-lab-raw-${AWS::AccountId}"
+      Tags:
+        - Key: Project
+          Value: AQRLab
+
+  CuratedDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "aqr-lab-curated-${AWS::AccountId}"
+      Tags:
+        - Key: Project
+          Value: AQRLab
+
+  AthenaResultsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "aqr-lab-athena-results-${AWS::AccountId}"
+      Tags:
+        - Key: Project
+          Value: AQRLab
+
+  # ─── IAM Role for Glue ────────────────────────────────────────
+  GlueLabRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: AQRGlueLabRole
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: glue.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole
+      Policies:
+        - PolicyName: AQRGlueS3Access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:ListBucket
+                Resource:
+                  - !GetAtt RawDataBucket.Arn
+                  - !Sub "${RawDataBucket.Arn}/*"
+                  - !GetAtt CuratedDataBucket.Arn
+                  - !Sub "${CuratedDataBucket.Arn}/*"
+
+  # ─── Glue Database ────────────────────────────────────────────
+  GlueRawDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: aqr_raw_db
+        Description: Raw alternative data from external vendors
+
+  GlueCuratedDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: aqr_curated_db
+        Description: Curated and enriched alternative data for analytics
+
+  # ─── Redshift Serverless ──────────────────────────────────────
+  RedshiftNamespace:
+    Type: AWS::RedshiftServerless::Namespace
+    Properties:
+      NamespaceName: aqr-lab-namespace
+      AdminUsername: aqradmin
+      AdminUserPassword: !Ref RedshiftAdminPassword
+      DbName: aqrdb
+      Tags:
+        - Key: Project
+          Value: AQRLab
+
+  RedshiftWorkgroup:
+    Type: AWS::RedshiftServerless::Workgroup
+    Properties:
+      WorkgroupName: aqr-lab-workgroup
+      NamespaceName: !Ref RedshiftNamespace
+      BaseCapacity: 8
+      PubliclyAccessible: false
+      Tags:
+        - Key: Project
+          Value: AQRLab
+
+# ─── Outputs ──────────────────────────────────────────────────
+Outputs:
+  RawBucketName:
+    Value: !Ref RawDataBucket
+    Description: S3 Raw Zone bucket name
+
+  CuratedBucketName:
+    Value: !Ref CuratedDataBucket
+    Description: S3 Curated Zone bucket name
+
+  AthenaResultsBucketName:
+    Value: !Ref AthenaResultsBucket
+    Description: S3 bucket for Athena query results
+
+  GlueRoleArn:
+    Value: !GetAtt GlueLabRole.Arn
+    Description: IAM Role ARN for Glue jobs and crawlers
+
+  RedshiftWorkgroupEndpoint:
+    Value: !GetAtt RedshiftWorkgroup.Workgroup.Endpoint.Address
+    Description: Redshift Serverless workgroup endpoint
